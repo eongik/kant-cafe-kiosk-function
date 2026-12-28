@@ -18,8 +18,17 @@ cart = []
 def print_menu():
     for menu in menus:
         print(f"{menu['id']}. {menu['name']} - {menu['price']}원")
+    print("0. 결제하기")
 
 # TODO 2. find_menu : 번호에 맞는 메뉴를 찾는다
+def find_menu():
+    selected = None
+    for menu in menus:
+        if menu["id"] == choice:
+            selected = menu
+            break
+    return selected
+        
 
 # TODO 3. add_to_cart : 고른 메뉴를 장바구니에 담는다
 
@@ -33,14 +42,14 @@ print("=== 카페 키오스크 ===")
 
 print_menu()
 
-print("0. 결제하기")
+
 
 while True:
     choice = int(input("메뉴 번호: "))
+    find_menu()
     if choice == 0:
         break
 
-    selected = None
     for menu in menus:
         if menu["id"] == choice:
             selected = menu
