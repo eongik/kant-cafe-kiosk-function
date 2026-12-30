@@ -38,7 +38,13 @@ def add_to_cart(cart):
     return cart
 
 # TODO 4. calc_total : 장바구니의 합계를 구한다
+def calc_total():
+    for item in cart:
+        amount = item["price"] * item["count"]
+        print(f"{item['name']} x {item['count']} = {amount}원")
+
 # TODO 5. print_receipt : 영수증을 출력한다
+
 
 
 # ===== 키오스크 시작 =====
@@ -62,11 +68,8 @@ if len(cart) == 0:
     print("주문 내역이 없습니다.")
 else:
     print("=== 영수증 ===")
-    for item in cart:
-        amount = item["price"] * item["count"]
-        print(f"{item['name']} x {item['count']} = {amount}원")
-
     total = 0
+    calc_total()
     for item in cart:
         total += item["price"] * item["count"]
 
