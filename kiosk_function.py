@@ -56,7 +56,7 @@ while True:
     if count < 1:
         print("수량은 1개 이상이어야 합니다.")
         continue
-add_to_cart(cart)
+    add_to_cart(cart)
 
 if len(cart) == 0:
     print("주문 내역이 없습니다.")
