@@ -28,9 +28,6 @@ def find_menu(choice):
             selected = menu
             print(selected["name"])
             return selected
-    if selected is None:
-            print("없는 메뉴입니다. 다시 선택해주세요.")
-            return selected
 
 # TODO 3. add_to_cart : 고른 메뉴를 장바구니에 담는다
 def add_to_cart(cart):
@@ -57,8 +54,6 @@ def print_receipt():
         total -= discount
         print(f"할인: -{discount}원")
     print(f"결제 금액: {total}원")
-    return total
-
 
 
 # ===== 키오스크 시작 =====
@@ -68,14 +63,22 @@ print_menu()
 
 while True:
     choice = int(input("메뉴 번호 : "))
+
     if choice == 0:
         break
+
     selected = find_menu(choice)
+
+    if selected is None:
+        print("없는 메뉴입니다. 다시 선택해주세요.")
+        continue
     
     count = int(input("수량: "))
+
     if count < 1:
         print("수량은 1개 이상이어야 합니다.")
         continue
+    
     add_to_cart(cart)
 
 if len(cart) == 0:
